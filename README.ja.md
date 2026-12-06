@@ -1,13 +1,67 @@
 # FileAccessMonitor
 
+**共有フォルダのファイル、誰が消した？** Windows と Samba のファイルサーバーを監査する、無料のオープンソースソフトウェアです。
+
+[![最新リリース](https://img.shields.io/github/v/release/nuts-i77/FileAccessMonitor)](https://github.com/nuts-i77/FileAccessMonitor/releases/latest)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+![Windows | Linux](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-lightgrey)
+![Self-hosted](https://img.shields.io/badge/self--hosted-yes-brightgreen)
+
 [English](README.md) | 日本語
 
-ファイルサーバーの共有フォルダへのアクセス（読み取り・書き込み・作成・削除・名前変更・権限変更、および拒否された試み）を記録・集計し、Web GUI で可視化するツールです。Windows のファイルサーバーはセキュリティ監査ログから、Samba で共有している Linux のファイルサーバーは Samba の監査ログから収集します。複数のファイルサーバーの記録を、エージェントで 1 台の監視サーバーに集められます。監視サーバーは Windows でも Linux でも動きます。
+共有フォルダのファイルを、誰が・いつ・読んだ／変更した／作成した／名前変更・移動した／削除したか。権限を変えたのは誰か、アクセスを拒否されたのは誰か。ファイルサーバーのアクセスログを、インストーラー 1 つで Web 画面から検索でき、異常があれば通知します。サブスクリプション、SQL Server、Elasticsearch、クラウドは不要です。
+
+**[ダウンロード](https://github.com/nuts-i77/FileAccessMonitor/releases/latest)** · [クイックスタート](#クイックスタート) · [ドキュメント](#ドキュメント) · [他のツールとの比較](https://github.com/nuts-i77/FileAccessMonitor/blob/main/docs/comparison.ja.md)
 
 ![ダッシュボード](docs/images/dashboard-ja.png)
 
 > [!IMPORTANT]
 > 本ツールは「誰が・いつ・どのファイルにアクセスしたか」を記録します。組織で利用する場合は、就業規則やプライバシーポリシー等に基づき、監視対象となる利用者へ事前に周知してください。
+
+## こんなときに
+
+- 共有フォルダのフォルダが消えた。誰が、いつ削除したのか知りたい
+- このファイルを先週開いたのは誰か
+- ファイルが見当たらない。名前変更か移動か、どこへ行ったのか
+- 権限のないフォルダを開こうとした人はいるか
+- この共有のアクセス権を変更したのは誰か
+- 今まさに、誰かがファイルを大量に削除・暗号化していないか
+
+Windows はこれらをセキュリティログに記録しますが、生のイベント（4663、4660、4656 など）を読み解くのは大変で、監査ポリシーと SACL を手で設定するのも間違えやすい作業です。Samba の `full_audit` モジュールは操作ごとに 1 行を書くだけで、その先は自分で何とかする必要があります。FileAccessMonitor は監査の設定を自動で行い、イベントを「1 回のアクセス = 1 件の記録」にまとめ、ブラウザで検索できるようにします。
+
+## 特長
+
+- **無料（MIT ライセンス）。** ユーザー数・サーバー数・共有数による課金はありません
+- **監査の設定を自動化。** フォルダを追加すると、Windows の監査ポリシーを有効にし、配下に SACL を設定します。`restore-audit.ps1` で元に戻せます
+- **Windows と Samba を 1 画面で。** Windows のファイルサーバーと、Samba で共有している Linux のファイルサーバーの記録を、1 台の監視サーバー（Windows または Linux）に集めます
+- **軽量。** 自己完結型の配布で、.NET ランタイム、SQL Server、Elasticsearch、ログ基盤は不要。記録は SQLite に保存します
+- **通知。** 大量の削除・変更・読み取り、拒否の連続、ランサムウェアのような動き、記録の欠落を、Teams・Slack・Webhook・メールで通知します
+- **社内で完結。** 設定しない限り外部には送信しません（[プライバシーポリシー](#プライバシーポリシー)）。監視サーバーからファイルサーバーへは接続せず、エージェントから監視サーバーへ接続します
+- **日本語と英語**の Web 画面
+
+## ファイルサーバーに入れても安心できるように
+
+- **権限の分離。** Web 画面は権限のない仮想アカウントで動き、SYSTEM で動くのはコレクターだけです。[どのアカウントが何を実行するか](https://github.com/nuts-i77/FileAccessMonitor/blob/main/docs/security.ja.md#どのアカウントが何を実行するか)を参照してください
+- **検証できるビルド。** リリースはタグ付けしたソースから GitHub Actions でビルドし、ビルド来歴の証明（attestation）と SHA-256 チェックサムを付けています。[ダウンロードしたファイルの検証](https://github.com/nuts-i77/FileAccessMonitor/blob/main/docs/install.ja.md#ダウンロードしたファイルの検証)を参照してください
+- **改ざん検知。** プログラムの外で記録が変更・削除・追加されると検知します。[改ざん検知](https://github.com/nuts-i77/FileAccessMonitor/blob/main/docs/integrity.ja.md)を参照してください
+- **既定で HTTPS、ロール、操作ログ**（ログイン、設定変更、エクスポートの記録）。[セキュリティ](https://github.com/nuts-i77/FileAccessMonitor/blob/main/docs/security.ja.md)を参照してください
+- **制限事項を公開。** 記録できないものは[制限事項](https://github.com/nuts-i77/FileAccessMonitor/blob/main/docs/how-it-works.ja.md#制限事項)にまとめています
+
+## 向いている環境
+
+Windows または Samba のファイルサーバーが 1 台から数台あり、ログ基盤を構築せずに「このファイルに誰が何をしたか」を知りたい組織に向いています。NAS 製品、Active Directory、Microsoft 365 もまとめて監査したい、コンプライアンス用の定型レポートが必要、SLA 付きのベンダーサポートが必要、という場合は、Netwrix Auditor や ManageEngine ADAudit Plus などの商用製品の方が合うはずです。[他のツールとの比較](https://github.com/nuts-i77/FileAccessMonitor/blob/main/docs/comparison.ja.md)を参照してください。
+
+## クイックスタート
+
+1. [Releases](https://github.com/nuts-i77/FileAccessMonitor/releases/latest) から `FileAccessMonitor-Setup-<バージョン>.exe` をダウンロードし、Windows のファイルサーバーで実行します（Linux は [Linux の監視サーバー](https://github.com/nuts-i77/FileAccessMonitor/blob/main/docs/linux-server.ja.md)を参照）
+2. `https://<サーバー>:8080` を開き、ユーザー名 `admin`、`C:\ProgramData\FileAccessMonitor\initial-admin-password.txt` に書かれたパスワードでログインします
+3. 導入ウィザードで監視するフォルダ（例: `D:\Share`）を指定すると、監査を設定し、最初の記録が届くまで待ちます
+
+詳しくは下の[セットアップ](#セットアップ)を参照してください。
+
+## 記録する内容
+
+ファイルサーバーの共有フォルダへのアクセス（読み取り・書き込み・作成・削除・名前変更・権限変更、および拒否された試み）を記録・集計し、Web GUI で可視化するツールです。Windows のファイルサーバーはセキュリティ監査ログから、Samba で共有している Linux のファイルサーバーは Samba の監査ログから収集します。複数のファイルサーバーの記録を、エージェントで 1 台の監視サーバーに集められます。監視サーバーは Windows でも Linux でも動きます。
 
 ## 構成と必要環境
 

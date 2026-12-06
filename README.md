@@ -1,13 +1,67 @@
 # FileAccessMonitor
 
+**Who deleted that file?** Free, open-source file server auditing for Windows and Samba.
+
+[![Latest release](https://img.shields.io/github/v/release/nuts-i77/FileAccessMonitor)](https://github.com/nuts-i77/FileAccessMonitor/releases/latest)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+![Windows | Linux](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-lightgrey)
+![Self-hosted](https://img.shields.io/badge/self--hosted-yes-brightgreen)
+
 English | [日本語](README.ja.md)
 
-FileAccessMonitor records file access (read, write, create, delete, rename, permission changes, and refused attempts) on file servers' shared folders and shows it in a web GUI: from the Windows Security audit log on Windows file servers, and from Samba's audit log on Linux file servers that share folders with Samba. Agents bring the records of several file servers to one monitoring server, which runs on Windows or Linux and stores them in SQLite.
+See who read, changed, created, renamed, moved or deleted files on your shared folders, who changed permissions, and who was refused. One installer, a web GUI and alerts. No subscription, no SQL Server or Elasticsearch, no cloud.
+
+**[Download](https://github.com/nuts-i77/FileAccessMonitor/releases/latest)** · [Quick start](#quick-start) · [Documentation](#documentation) · [Compare with other tools](https://github.com/nuts-i77/FileAccessMonitor/blob/main/docs/comparison.md)
 
 ![Dashboard](docs/images/dashboard-en.png)
 
 > [!IMPORTANT]
 > This tool records who accessed which file and when. If you use it in an organization, tell the people being monitored in advance, in line with your workplace rules and privacy policy.
+
+## Questions it answers
+
+- Who deleted this folder on the file server, and when?
+- Who opened this file last week?
+- This file has disappeared: was it renamed or moved, and where to?
+- Who tried to open a folder they have no access to?
+- Who changed the permissions on this share?
+- Is someone deleting or encrypting files in bulk right now?
+
+Windows records this in its Security log, but reading the raw events (4663, 4660, 4656 …) is slow, and setting up the audit policies and SACLs by hand is easy to get wrong. On Samba, the `full_audit` module writes one line per operation and leaves the rest to you. FileAccessMonitor sets up auditing for you, turns those events into one record per access, and lets you search them in a browser.
+
+## Why FileAccessMonitor
+
+- **Free, MIT licensed.** No per-user, per-server or per-share license fees.
+- **Sets up auditing for you.** When you add a folder, it enables the Windows audit policies and sets the SACLs on everything under it. `restore-audit.ps1` undoes it.
+- **Windows and Samba in one view.** Windows file servers and Linux file servers that share with Samba send their records to one monitoring server (Windows or Linux).
+- **Lightweight.** Self-contained: no .NET runtime, no SQL Server, no Elasticsearch, no log platform. Records are kept in SQLite.
+- **Alerts.** Mass deletes, changes or reads, bursts of refused access, ransomware-like behaviour, and gaps in recording, sent to Teams, Slack, a webhook or email.
+- **Stays in your network.** Nothing is sent outside unless you configure it (see [Privacy policy](#privacy-policy)). The monitoring server never connects to the file servers; agents connect to it.
+- **English and Japanese** web GUI.
+
+## Built to be trusted on a file server
+
+- **Separate privileges.** The web GUI runs as a virtual account without privileges; only the collector runs as SYSTEM. See [Which account runs what](https://github.com/nuts-i77/FileAccessMonitor/blob/main/docs/security.md#which-account-runs-what).
+- **Verifiable builds.** Releases are built by GitHub Actions from the tagged source, and each comes with a build provenance attestation and SHA-256 checksums. See [Verifying downloads](https://github.com/nuts-i77/FileAccessMonitor/blob/main/docs/install.md#verifying-downloads).
+- **Tamper detection.** Records changed, deleted or added outside the program are detected. See [Tamper detection](https://github.com/nuts-i77/FileAccessMonitor/blob/main/docs/integrity.md).
+- **HTTPS by default, roles, and an operation log** of sign-ins, setting changes and exports. See [Security](https://github.com/nuts-i77/FileAccessMonitor/blob/main/docs/security.md).
+- **Documented limits.** What is not recorded is listed in [Limitations](https://github.com/nuts-i77/FileAccessMonitor/blob/main/docs/how-it-works.md#limitations).
+
+## Is it the right tool?
+
+It fits teams with one or several Windows or Samba file servers who want answers to "who did what to this file" without running a log platform. If you also need to audit NAS appliances, Active Directory or Microsoft 365, need ready-made compliance reports, or need vendor support with an SLA, a commercial product such as Netwrix Auditor or ManageEngine ADAudit Plus is likely a better fit. See [Comparison with other tools](https://github.com/nuts-i77/FileAccessMonitor/blob/main/docs/comparison.md).
+
+## Quick start
+
+1. Download `FileAccessMonitor-Setup-<version>.exe` from [Releases](https://github.com/nuts-i77/FileAccessMonitor/releases/latest) and run it on the Windows file server (for Linux, see [Monitoring server on Linux](https://github.com/nuts-i77/FileAccessMonitor/blob/main/docs/linux-server.md)).
+2. Open `https://<server>:8080` and sign in as `admin` with the password in `C:\ProgramData\FileAccessMonitor\initial-admin-password.txt`.
+3. The setup wizard asks for a folder to monitor, for example `D:\Share`, sets up auditing, and waits for the first record.
+
+The details are in [Setup](#setup) below.
+
+## What it records
+
+FileAccessMonitor records file access (read, write, create, delete, rename, permission changes, and refused attempts) on file servers' shared folders and shows it in a web GUI: from the Windows Security audit log on Windows file servers, and from Samba's audit log on Linux file servers that share folders with Samba. Agents bring the records of several file servers to one monitoring server, which runs on Windows or Linux and stores them in SQLite.
 
 ## Roles and requirements
 
