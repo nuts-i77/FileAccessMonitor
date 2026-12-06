@@ -20,3 +20,4 @@ dist/
 build/
 linux-dist/
 .claude/worktrees/
+_site/
