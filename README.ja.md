@@ -1,4 +1,4 @@
-# FileAccessMonitor
+# <img src="docs/images/logo.svg" alt="" width="40" align="top"> FileAccessMonitor
 
 **共有フォルダのファイル、誰が消した？** Windows と Samba のファイルサーバーを監査する、無料のオープンソースソフトウェアです。
 

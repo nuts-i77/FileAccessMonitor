@@ -1,4 +1,4 @@
-# FileAccessMonitor
+# <img src="docs/images/logo.svg" alt="" width="40" align="top"> FileAccessMonitor
 
 **Who deleted that file?** Free, open-source file server auditing for Windows and Samba.
 

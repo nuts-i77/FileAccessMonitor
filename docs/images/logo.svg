@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- folder back with tab -->
+  <path d="M56 132a28 28 0 0 1 28-28h108a28 28 0 0 1 20 8.3l35.7 35.7H428a28 28 0 0 1 28 28v28H56z" fill="#1E40AF"/>
+  <!-- folder front -->
+  <rect x="56" y="172" width="400" height="264" rx="32" fill="#2563EB"/>
+  <!-- activity waveform -->
+  <polyline points="100,310 172,310 204,250 246,378 288,226 322,310 360,310"
+            fill="none" stroke="#FFFFFF" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- live dot -->
+  <circle cx="410" cy="310" r="22" fill="#F87171"/>
+</svg>
