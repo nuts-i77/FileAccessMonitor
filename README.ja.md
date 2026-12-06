@@ -11,9 +11,11 @@
 
 共有フォルダのファイルを、誰が・いつ・読んだ／変更した／作成した／名前変更・移動した／削除したか。権限を変えたのは誰か、アクセスを拒否されたのは誰か。ファイルサーバーのアクセスログを、インストーラー 1 つで Web 画面から検索でき、異常があれば通知します。サブスクリプション、SQL Server、Elasticsearch、クラウドは不要です。
 
-**[ダウンロード](https://github.com/nuts-i77/FileAccessMonitor/releases/latest)** · [クイックスタート](#クイックスタート) · [ドキュメント](#ドキュメント) · [他のツールとの比較](https://github.com/nuts-i77/FileAccessMonitor/blob/main/docs/comparison.ja.md)
+**[ダウンロード](https://github.com/nuts-i77/FileAccessMonitor/releases/latest)** · **[オンラインデモ](https://nuts-i77.github.io/FileAccessMonitor/demo/)** · [クイックスタート](#クイックスタート) · [ドキュメント](#ドキュメント) · [他のツールとの比較](https://github.com/nuts-i77/FileAccessMonitor/blob/main/docs/comparison.ja.md)
 
 ![ダッシュボード](docs/images/dashboard-ja.png)
+
+**[オンラインデモを試す](https://nuts-i77.github.io/FileAccessMonitor/demo/)**: 本物の Web 画面を、架空のデータでブラウザから操作できます。インストールは不要です。
 
 > [!IMPORTANT]
 > 本ツールは「誰が・いつ・どのファイルにアクセスしたか」を記録します。組織で利用する場合は、就業規則やプライバシーポリシー等に基づき、監視対象となる利用者へ事前に周知してください。

@@ -11,9 +11,11 @@ English | [日本語](README.ja.md)
 
 See who read, changed, created, renamed, moved or deleted files on your shared folders, who changed permissions, and who was refused. One installer, a web GUI and alerts. No subscription, no SQL Server or Elasticsearch, no cloud.
 
-**[Download](https://github.com/nuts-i77/FileAccessMonitor/releases/latest)** · [Quick start](#quick-start) · [Documentation](#documentation) · [Compare with other tools](https://github.com/nuts-i77/FileAccessMonitor/blob/main/docs/comparison.md)
+**[Download](https://github.com/nuts-i77/FileAccessMonitor/releases/latest)** · **[Online demo](https://nuts-i77.github.io/FileAccessMonitor/demo/)** · [Quick start](#quick-start) · [Documentation](#documentation) · [Compare with other tools](https://github.com/nuts-i77/FileAccessMonitor/blob/main/docs/comparison.md)
 
 ![Dashboard](docs/images/dashboard-en.png)
+
+**[Try the online demo](https://nuts-i77.github.io/FileAccessMonitor/demo/)**: the real web GUI in your browser with made-up data. Nothing to install.
 
 > [!IMPORTANT]
 > This tool records who accessed which file and when. If you use it in an organization, tell the people being monitored in advance, in line with your workplace rules and privacy policy.
